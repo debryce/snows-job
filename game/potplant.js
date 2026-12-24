@@ -120,11 +120,11 @@ export function createPotPlant(scene, santa, sledRider, setHours = () => {}) {
     // Bark: just the trunk (no branches: overhead is plain green).
     const bark = [];
     bark.push(tint(clean(wob(new THREE.CylinderGeometry(60, 77, 400, 14, 8), 3, 3).translate(0, 185, 0)), C(0x5c3a22)));
-    const barkM = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, flatShading: true });
+    const barkM = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }); // no sheen: its bands slid over the trunk as days raced by, as if the tree turned
     inked(mergeGeometries(bark), barkM, 1.8);
     // The dark inside of the bough skirt, closing off the view up into the tree.
     const shade = tint(clean(wob(new THREE.ConeGeometry(720, 130, 48, 3, true), 6, 4).translate(0, 318, 0)), C(0x2a6e30));
-    const shadeM = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, flatShading: true, side: THREE.DoubleSide, emissive: 0x1d5426, emissiveIntensity: 0.6 }); // a little glow, so it reads as green from below
+    const shadeM = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true, side: THREE.DoubleSide, emissive: 0x1d5426, emissiveIntensity: 0.6 }); // a little glow, so it reads as green from below
     const sm = new THREE.Mesh(shade, shadeM); sm.userData.noInk = true; sm.frustumCulled = false; backdrop.add(sm);
     for (const g of [...pots, ...bark]) g.dispose();
     backdrop.position.set(POT.x, POT.y, POT.z);
