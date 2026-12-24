@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Snow’s Job</title>
+<link rel="icon" href="./game-icon.svg" type="image/svg+xml">
+<style>html, body { margin: 0; height: 100%; overflow: hidden; background: #000 } canvas { display: block }
+body, body * { font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif !important }</style>
+<script type="importmap">
+{ "imports": { "three": "/lib/three/build/three.module.js", "three/addons/": "/lib/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="loadScreen" style="position:fixed;inset:0;background:#000;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .35s">
+  <div style="color:#e8eef5;font:bold 22px 'Trebuchet MS',sans-serif;letter-spacing:2px;margin-bottom:16px">Loading...</div>
+  <div style="width:min(420px,60vw);height:16px;border:3px solid #e8eef5;border-radius:10px;padding:3px;box-sizing:content-box">
+    <div style="height:100%;border-radius:6px;overflow:hidden">
+      <div id="loadBar" style="height:100%;background:#e8eef5;border-radius:6px;transform:translateX(-100%);will-change:transform"></div>
+    </div>
+  </div>
+</div>
+<script>
+// Black loading screen with a bar. Building the game keeps the page too busy to move the bar step by step, so its whole trip
+// is handed to the graphics side up front, paced by how long loading took before. Once the game is drawn it runs to the
+// very end, and only then does the screen fade.
+(() => {
+  const bar = document.getElementById('loadBar'), el = document.getElementById('loadScreen'), t0 = performance.now();
+  let usual = 5000, done = false;
+  try { usual = Math.min(30000, Math.max(800, Number(localStorage.getItem('loadTime')) || usual)); } catch { /* no storage */ }
+  const at = (x) => 'translateX(' + (x - 100) + '%)';
+  const creep = bar.animate([{ transform: at(0) }, { transform: at(90), offset: 0.4 }, { transform: at(98) }], { duration: usual / 0.4, fill: 'forwards' });
+  window.__gameLoaded = () => {
+    if (done) return; done = true;
+    try { localStorage.setItem('loadTime', Math.round((usual + performance.now() - t0) / 2)); } catch { /* no storage */ }
+    const from = getComputedStyle(bar).transform;
+    const fill = bar.animate([{ transform: from }, { transform: at(100) }], { duration: 350, easing: 'ease-out', fill: 'forwards' });
+    creep.cancel();
+    let left = false;
+    const leave = () => {
+      if (left) return; left = true;
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 400); }, 120);
+    };
+    fill.onfinish = leave;
+    setTimeout(leave, 2000); // in case the page is hidden and its animations stand still
+  };
+})();
+</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

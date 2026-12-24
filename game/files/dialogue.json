@@ -1,0 +1,338 @@
+{
+ "Post Office Guy": {
+  "start": {
+   "text": "Nothing in your box today. Want to send something?",
+   "options": [
+    [
+     "Who do people write to down here?",
+     "who"
+    ],
+    [
+     "No thanks.",
+     "end"
+    ]
+   ]
+  },
+  "who": {
+   "text": "Anybody they want! I can't promise it will get there, though...",
+   "options": [
+    [
+     "Back",
+     "start"
+    ]
+   ]
+  },
+  "end": {
+   "text": "Stay frosty."
+  }
+ },
+ "Mayor": {
+  "start": {
+   "text": "Ah, a constituent! The town meeting is Thursday. Any concerns?",
+   "options": [
+    [
+     "The Bulb keeps flickering.",
+     "bulb"
+    ],
+    [
+     "Someone is stealing snow cones.",
+     "cones"
+    ],
+    [
+     "No concerns.",
+     "end"
+    ],
+    [
+     "Crippling debt threatening the city's future.",
+     ""
+    ]
+   ]
+  },
+  "bulb": {
+   "text": "Already on the agenda. Item one, in fact. We are looking into it.",
+   "options": [
+    [
+     "Back",
+     "start"
+    ]
+   ]
+  },
+  "cones": {
+   "text": "A serious matter. Free snow cones for everyone would solve it.",
+   "options": [
+    [
+     "Back",
+     "start"
+    ]
+   ]
+  },
+  "end": {
+   "text": "Thank you for your civic participation!"
+  }
+ },
+ "Earl": {
+  "start": {
+   "text": "Sometimes I wonder what's up the tunnel. I know I'm not supposed to, but I can't help it!"
+  }
+ },
+ "Mary": {
+  "start": {
+   "text": "What do you want?",
+   "options": [
+    [
+     "Nothing.",
+     ""
+    ],
+    [
+     "What's there to do in this town?",
+     "line1"
+    ]
+   ]
+  },
+  "line1": {
+   "text": "Well, you can go to the shop and get some snowballs, but the price isn't great..."
+  }
+ },
+ "Pat": {
+  "start": {
+   "text": "I lost my ball. "
+  }
+ },
+ "Sam": {
+  "start": {
+   "text": "I've been working out. Look at these freaking trunks dude.",
+   "options": [
+    [
+     "What's your split?",
+     "line1"
+    ],
+    [
+     "Okay.",
+     ""
+    ]
+   ]
+  },
+  "line1": {
+   "text": "Arms, arms, arms, arms, arms, arms, arms."
+  }
+ },
+ "Frosty Fred": {
+  "start": {
+   "text": "Lovely day under the snow, isn't it?"
+  }
+ },
+ "Albert": {
+  "start": {
+   "text": "I've been growing my hair out. Golden, isn't it?",
+   "options": [
+    [
+     "Yeah, looks great",
+     ""
+    ],
+    [
+     "How do you have hair, you're a snowman?",
+     "line1"
+    ]
+   ]
+  },
+  "line1": {
+   "text": "How can you talk? Not much makes sense down here, pipsqueek."
+  }
+ },
+ "Lulu": {
+  "start": {
+   "text": "Are those opposable thumbs? Lucky you!",
+   "options": [
+    [
+     "What's your opinion on the econmic state of the cave?",
+     "line1"
+    ],
+    [
+     "Thanks!",
+     ""
+    ]
+   ]
+  },
+  "line1": {
+   "text": "Well we're running out of carrots. And have no way to get more. Carrots are the key to a snowman's life."
+  }
+ },
+ "Daisy": {
+  "start": {
+   "text": "I can't wait for the concert today! Are you going?",
+   "options": [
+    [
+     "What concert?",
+     "line1"
+    ]
+   ]
+  },
+  "line1": {
+   "text": "You live under an ice rock? The Big Bulb Band is playing on stage today."
+  }
+ },
+ "Clara": {
+  "start": {
+   "text": "Have you met the Mayor yet? He's so progressive!"
+  }
+ },
+ "Ivy": {
+  "start": {
+   "text": "You know what they say...",
+   "options": [
+    [
+     "What?",
+     "line1"
+    ]
+   ]
+  },
+  "line1": {
+   "text": "You know..."
+  }
+ },
+ "Shopkeeper Guy": {
+  "start": {
+   "text": "Welcome in! Mind the snow on your boots. What can I do for you?",
+   "options": [
+    [
+     "What do you sell?",
+     "sell"
+    ],
+    [
+     "Seen anything strange lately?",
+     "strange"
+    ],
+    [
+     "Just looking.",
+     "end"
+    ]
+   ]
+  },
+  "sell": {
+   "text": "Snow cones! And snowballs, one for the price of two!",
+   "options": [
+    [
+     "Thanks.",
+     "end"
+    ]
+   ]
+  },
+  "strange": {
+   "text": "Strange? Well the Bulb keeps flickering. That can't be good!",
+   "options": [
+    [
+     "Back",
+     "start"
+    ],
+    [
+     "Bye.",
+     "end"
+    ]
+   ]
+  },
+  "end": {
+   "text": "Come back any time!"
+  }
+ },
+ "Mother": {
+  "start": {
+   "text": "Morning, sleepyhead! Big day today. The Big Bulb Band plays in the town square this afternoon, and the whole town is going.",
+   "options": [
+    [
+     "What else is going on?",
+     "news"
+    ],
+    [
+     "Can I go now?",
+     "go"
+    ]
+   ]
+  },
+  "news": {
+   "text": "Well, poor Jebediah lost his nose. He's taking it awfully hard. If you see him, be kind.",
+   "options": [
+    [
+     "Anything else?",
+     "bulb"
+    ],
+    [
+     "Okay, Mom.",
+     "go"
+    ]
+   ]
+  },
+  "bulb": {
+   "text": "The Bulb has been flickering all week. The Mayor says it's nothing, but I don't like it. Stay close to home if it starts acting up.",
+   "options": [
+    [
+     "I will.",
+     "go"
+    ]
+   ]
+  },
+  "go": {
+   "text": "Go on then, the door's open. Grab a carrot from the fridge if you're hungry, and I'll see you at the square!"
+  }
+ },
+ "Holly": {
+  "start": {
+   "text": "Are you excited for the concert? I'm playing the drums!"
+  }
+ },
+ "Bruno": {
+  "start": {
+   "text": "I hauled the stage out to the square myself this morning. I'm gonna be the greatest guitarist there ever was!"
+  }
+ },
+ "Jebediah": {
+  "start": {
+   "text": "*sniff* Oh... it's you. Please don't look at my face.",
+   "options": [
+    [
+     "What happened to your nose?",
+     "nose"
+    ],
+    [
+     "Are you coming to see the band?",
+     "band"
+    ],
+    [
+     "Sorry, bye.",
+     "end"
+    ]
+   ]
+  },
+  "nose": {
+   "text": "It's gone! My carrot, my beautiful carrot. I had it this morning.",
+   "options": [
+    [
+     "If only there was somebody to help!",
+     "help"
+    ],
+    [
+     "Back",
+     "start"
+    ]
+   ]
+  },
+  "help": {
+   "text": "Oh, you'd help? That'd be great! I think a snow cone from the shop would cheer me up."
+  },
+  "band": {
+   "text": "I'll go... I'm not missing the Big Bulb Band. I'll just stand at the back where nobody can see my face. It's so embarrassing.",
+   "options": [
+    [
+     "I could find your nose.",
+     "nose"
+    ],
+    [
+     "Back",
+     "start"
+    ]
+   ]
+  },
+  "end": {
+   "text": "*sniff*"
+  }
+ }
+}

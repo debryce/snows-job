@@ -1,0 +1,19 @@
+{
+  "name": "snows-job",
+  "productName": "Snows Job",
+  "version": "1.0.0",
+  "description": "A snowman adventure inside a snow globe",
+  "author": "debryce",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "node build.js --stage && electron stage",
+    "build": "node build.js"
+  },
+  "devDependencies": {
+    "electron": "^45.6.0",
+    "electron-builder": "^26.0.0",
+    "esbuild": "^0.25.0",
+    "three": "^0.187.0"
+  }
+}
