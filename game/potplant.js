@@ -12,8 +12,8 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 export const POT = { x: 1500, z: 3320, y: -940, r: 225, rimTop: -910, rimR: 285, trunkR: 80 };
 export const onSoil = (x, z, margin = 0) => Math.hypot(x - POT.x, z - POT.z) < POT.r - margin;
 
-const DIGS = 20; // Q/E scoops to dig the hole
-const CAVE_IN = 2.8; // scoops' worth of earth sliding back in every second: dig faster than this
+const DIGS = 22; // Q/E scoops to dig the hole
+const CAVE_IN = 3.2; // scoops' worth of earth sliding back in every second: dig faster than this
 const LAPSE_WAIT = 1.5; // seconds of quiet on the bare mound before the time-lapse starts
 const LAPSE = 14.5;  // seconds of time-lapse while the carrot tree grows
 const DAYS = 12;   // days and nights that race by in it
@@ -233,7 +233,7 @@ export function createPotPlant(scene, santa, sledRider, setHours = () => {}) {
 
   const prompt = document.createElement('div');
   prompt.style.cssText = 'position:fixed;left:50%;bottom:120px;transform:translateX(-50%);padding:10px 22px;border-radius:12px;background:rgba(40,8,8,.82);border:2px solid #e8bd69;color:#fff;font:bold 22px Georgia,serif;text-shadow:0 2px 2px #000;display:none;pointer-events:none;z-index:8;text-align:center';
-  const bar = document.createElement('div'); bar.style.cssText = 'margin-top:8px;height:12px;width:360px;border-radius:6px;background:rgba(0,0,0,.5);overflow:hidden;display:none';
+  const bar = document.createElement('div'); bar.style.cssText = 'margin-top:8px;height:12px;width:100%;border-radius:6px;background:rgba(0,0,0,.5);overflow:hidden;display:none';
   const fill = document.createElement('div'); fill.style.cssText = 'height:100%;width:0;background:linear-gradient(#a8743e,#6b4321)'; bar.append(fill);
   const promptText = document.createElement('div'); prompt.append(promptText, bar);
   document.body.append(prompt);
