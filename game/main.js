@@ -373,6 +373,7 @@ if (savedGame?.menuOpen && !deathScreen.shown) pauseMenu.show();
 {
   let skip = false;
   try { skip = sessionStorage.getItem('skipTitle') === '1'; sessionStorage.removeItem('skipTitle'); } catch { /* no storage */ }
+  if (skip) everPlayed = true; // straight in from New Game: from here on there is a game to continue
   if (!skip || savedGame?.titleOpen === true) pauseMenu.showTitle();
 }
 if (savedGame?.studio?.open === true && !pauseMenu.open && !deathScreen.shown) studio.show();
@@ -2674,7 +2675,7 @@ function playFrame() {
   const drinking = weapons.drinkPose()[1] > 0 || eating.eating; // a potion or food at the mouth: no sprinting, and slower steps
   let sprinting = !crouching && !drinking && !staminaExhausted && hud.stamina > 0 && (keys.has('ShiftLeft') || keys.has('ShiftRight')) && f > 0;
   if (sprinting) {
-    hud.setStamina(hud.stamina - 18 * dt);
+    hud.setStamina(hud.stamina - 15 * dt);
     if (hud.stamina <= 0) { staminaExhausted = true; sprinting = false; }
   } else {
     hud.setStamina(hud.stamina + (12 + hud.getStat('stamina') * 0.25) * dt);
