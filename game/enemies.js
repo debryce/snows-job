@@ -1049,14 +1049,6 @@ export function createEnemies(scene, saved, yetiHome = null, yetiBed = null, yet
     yetiAngry = false; yetiSleepingNow = true; yetiHitCooldown = 0; yetiFury = false; yetiRest = 0;
     yetiGoingHome = false; yetiClockReady = true; yetiPathIndex = Math.max(0, yetiPath.length - 1);
   };
-  // Some while after he was killed, with the player out of his lair, he is back home. What was taken off him stays gone.
-  const YETI_BACK_AFTER = 60;
-  const bringYetiBack = (e) => {
-    const gone = [e.tooth, ...(e.fanny || [])].filter((o) => o && !o.visible);
-    resetYeti();
-    for (const o of gone) o.visible = false;
-  };
-
   // Swing an arm at the player, who is at (dx, dz) from him. The push comes when it connects.
   const startSwat = (e, dx, dz, angry = false) => {
     e.swatT = 0; e.swatDone = false; e.swatAngry = angry;
@@ -1227,7 +1219,7 @@ export function createEnemies(scene, saved, yetiHome = null, yetiBed = null, yet
         if (e.dead) {
           if (e.big) {
             // The Yeti: staggers, topples backwards with a crash and a thud, lies still a moment, then sinks
-            // all the way under the snow.
+            // all the way under the snow. He stays dead for the rest of the game.
             e.root.rotation.order = 'YXZ';
             const t = e.deadT = (e.deadT ?? 99) + dt;
             const ss = THREE.MathUtils.smoothstep;
@@ -1242,8 +1234,6 @@ export function createEnemies(scene, saved, yetiHome = null, yetiBed = null, yet
               if (drop > 0) { e.root.position.y -= drop; e.sink += drop; }
             }
             if (e.sink >= 5) e.root.visible = false;
-            const home = yetiBed || yetiHome;
-            if (e.sink >= 5 && t > YETI_BACK_AFTER && home && Math.hypot(player.x - home.x, player.z - home.z) > 14) bringYetiBack(e);
             continue;
           }
           e.deadT = (e.deadT ?? 0) + dt;
