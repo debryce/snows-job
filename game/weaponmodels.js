@@ -14,6 +14,11 @@ const liquid = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0
 liquid.onBeforeCompile = (s) => {
   s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n  totalEmissiveRadiance += vColor.rgb * 0.75; diffuseColor.rgb *= 0.3;');
 };
+// Chocolate: glows faintly in its own brown. The white glow and shine of `solid` turn something this dark grey at night.
+const chocolate = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.68 });
+chocolate.onBeforeCompile = (s) => {
+  s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n  totalEmissiveRadiance += vColor.rgb * 0.4;');
+};
 // Clear glass with its own inked rim (an ordinary outline would show through it as a black inside).
 const glass = new THREE.ShaderMaterial({
   transparent: true, depthWrite: false,
@@ -279,8 +284,8 @@ const MODELS = {
       at.setXYZ(i, x * k + up * up * 0.011, y, z * k);
     }
     chip.computeVertexNormals();
-    add(chip, (x, y, z) => mix(0x3a1d12, 0x74432a, 0.35 + y * 9 + noise(x, y, z) * 0.06));
-    add(ball(0.007, 10).scale(0.7, 1.5, 0.5), 0xa9714f, [-0.017, 0.013, 0.025], [-0.65, -0.55, 0.3], NO_INK); // shine
+    add(chip, (x, y, z) => mix(0x55260f, 0x8a4a22, 0.35 + y * 9 + noise(x, y, z) * 0.06), undefined, undefined, { mat: chocolate });
+    add(ball(0.007, 10).scale(0.7, 1.5, 0.5), 0xc08050, [-0.017, 0.013, 0.025], [-0.65, -0.55, 0.3], { ink: false, mat: chocolate }); // shine
   },
   'Flail Handle'(add) {
     add(cyl(0.0112, 0.0122, 0.115, 14), 0x565b63, [0, -0.01, 0]);

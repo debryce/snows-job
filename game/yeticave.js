@@ -512,7 +512,9 @@ export function createYetiCave(scene) {
       if (corridor) {
         // In the tunnel (or its opening into the cave): stay between the walls.
         if (local.x > Math.min(T_COL, caveLim) && az > W - r) local.z = sg * (W - r);
-        sides.set(pt, d < caveLim);
+        // Everything up to halfway down it counts as inside. (Going by the round wall's reach put the corner where the
+        // tunnel opens into the cave "outside", and turning there threw the player out through the rock.)
+        sides.set(pt, local.x < (T_COL + MOUTH) / 2);
       } else {
         let wasIn = sides.get(pt);
         if (wasIn === undefined) wasIn = d < (RC + ring(RM, HM + SINK, h + SINK)) / 2;

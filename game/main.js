@@ -1529,7 +1529,7 @@ document.addEventListener('keydown', (e) => {
 document.addEventListener('keydown', (e) => {
   if (e.repeat) return;
   if (tabletOpen) { if (e.code === 'KeyE' || e.code === 'Escape') closeTablet(); return; }
-  if (e.code === 'KeyF' && !yetiPull.pulling && !yetiWrap.open && yetiToothCutscene <= 0 && !deathScreen.shown && !talk.open && !pauseMenu.open && !wake.active && !cutscene.active) {
+  if (e.code === 'KeyF' && (hud.inventoryOpen || !(riding && potPlant.active)) && !yetiPull.pulling && !yetiWrap.open && yetiToothCutscene <= 0 && !deathScreen.shown && !talk.open && !pauseMenu.open && !wake.active && !cutscene.active) {
     dismissInventoryHint(); hideCombineHint();
     const open = hud.toggleInventory(); keys.clear();
     if (!open) { try { renderer.domElement.requestPointerLock()?.catch?.(() => {}); } catch {} }
@@ -1761,6 +1761,7 @@ document.addEventListener('mousemove', (e) => {
   if (!inPlay()) return;
   // Until the mouse is captured again, looking around still works with the cursor hidden.
   if (!document.pointerLockElement) canvas.style.cursor = 'none';
+  if (riding && potPlant.active) return; // the ending has its own camera: even a nudge shows, as the room outside is drawn from it first
   if (wake.active || cutscene.active || keyForge.active || joeCallCutscene > 0 || dinnerHome || yetiToothCutscene > 0 || yetiWrap.open) return;
   camera.rotation.y -= e.movementX * (scope.hidden ? 0.002 : 0.00045);
   camera.rotation.x = THREE.MathUtils.clamp(camera.rotation.x - e.movementY * (scope.hidden ? 0.002 : 0.00045), -1.55, 1.55);
@@ -1786,7 +1787,7 @@ window.addEventListener('blur', () => { aimHeld = false; });
 document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement) aimHeld = false; });
 // Scoped in while right click is held, except while the sniper is being reloaded. It never shows the normal crosshair.
 function updateAim() {
-  const sniper = hud.selectedName === 'Ice Sniper', raising = aimHeld && sniper && inPlay() && !weapons.reloading() && !hand.swapping;
+  const sniper = hud.selectedName === 'Ice Sniper', raising = aimHeld && sniper && inPlay() && !(riding && potPlant.active) && !weapons.reloading() && !hand.swapping;
   // The rifle comes up to the face first; the scope view only opens once it is there.
   const now = performance.now(), step = Math.min((now - aimLast) / 1000, 0.1) / AIM_TIME;
   aimLast = now;
@@ -2863,8 +2864,8 @@ function playFrame() {
   hand.setMitts(hud.wornMitts);
   hand.setHolding(yetiPull.tied ? 'string' : hasSword && hud.slot === ONE_HIT_SLOT ? 'sword' : caneHeld() ? 'cane' : hud.slot === PAD_SLOT && gnomePad.has ? 'gamepad' : hud.selectedName === 'Golden Gumdrop' && goldenGumdrop.has ? 'gumdrop' : hud.slot === 0 && carrots.count > 0 ? true : hud.slot === JEB_SLOT && carrots.jeb ? 'jeb' : hud.slot === STICK_SLOT && sticks.count > 0 ? 'stick' : hud.slot === WORKSHOP_KEY_SLOT && workshopKey.has ? 'wkey' : hud.slot === HAMMER_SLOT && hammer.has ? 'hammer' : holdingPaper ? 'paper' : hand.canHold(hud.selectedName) ? hud.selectedName : false);
   { const f = gnomeHouse.fallenGamer(); if (f) gnomePad.drop(f.x, f.y, f.z); } // does nothing if it's already been dropped or taken
-  gnomePad.update(dt);
-  if (zone === 'surface' && !deathScreen.shown && gnomePad.walkOver(camera.position, camera.position.y - eye)) playCarrotPickup();
+  if (gnomePad.update(dt)) notifyItem('The controller landed upstairs');
+  if (zone === 'surface' && !deathScreen.shown && gnomePad.walkOver(camera.position, camera.position.y - eye)) { playCarrotPickup(); notifyItem('Picked up the controller'); }
   thrown.update(dt, zone, camera.position, camera.position.y - eye);
   christmasTree.gate.update(dt);
   if (zone === 'surface') for (const mobs of [penguins, rabbits, gnomeCrowd, gnomeHouse, elfTown, nightAnimals]) mobs.confine(keepOutOfTree); // even standing still, or mid-chase

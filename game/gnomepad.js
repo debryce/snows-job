@@ -167,9 +167,11 @@ export function createGnomePad(scene, hud, heightAt, saved, restingSpot) {
     drop(x, y, z) { if (state !== 'none') return; state = 'dropped'; at = [x, y, z]; settled = false; spin = Math.random() * 6; fall = 1; render(); },
     update(dt) {
       if (state !== 'dropped') return;
-      if (!settled) { settled = true; at = restingSpot(...at); } // up on a floor, never in the stairwell or the ground
+      let upstairs = false; // it fell on the stairs and landed on the floor above: worth telling the player
+      if (!settled) { const y = at[1]; settled = true; at = restingSpot(...at); upstairs = at[1] - y > 1; } // up on a floor, never in the stairwell or the ground
       time += dt; spin += dt * 0.18; fall = Math.max(0, fall - dt * 2);
       hover();
+      return upstairs;
     },
     // A live swap: carry on from where the old version got to.
     restore(o) {
